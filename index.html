@@ -3,36 +3,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CriptaApp</title>
+    <title>Cripta de Lectura</title>
     <style>
+        :root {
+            --bg-dark: #090610;
+            --bg-card: #150d22;
+            --purple-glow: #6320a0;
+            --accent-red: #991b1b;
+            --text-light: #e9e3ff;
+            --text-muted: #948ba3;
+        }
+
         body {
-            background-color: #0d0e15;
-            color: #e2e8f0;
-            font-family: system-ui, -apple-system, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Georgia', serif;
             margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-image: linear-gradient(180deg, rgba(99, 32, 160, 0.1) 0%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        /* Encabezado */
+        header {
+            padding: 20px;
             text-align: center;
+            border-bottom: 1px solid rgba(99, 32, 160, 0.3);
+            background: rgba(21, 13, 34, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        .card {
-            background: #1e2230;
-            padding: 30px;
+
+        h1.gothic-title {
+            font-size: 24px;
+            margin: 0 0 15px 0;
+            color: var(--text-light);
+            text-shadow: 0 0 10px var(--purple-glow);
+            letter-spacing: 1px;
+        }
+
+        /* Menú de pestañas */
+        .nav-tabs {
+            display: flex;
+            justify-content: space-around;
+            background: #0b0714;
+            padding: 8px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tab {
+            padding: 8px 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
             border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            border: 1px solid #3b82f6;
+            transition: all 0.3s;
         }
-        h1 { color: #3b82f6; margin-top: 0; }
-        p { color: #94a3b8; }
+
+        .tab.active {
+            background: var(--purple-glow);
+            color: #fff;
+            box-shadow: 0 0 10px var(--purple-glow);
+        }
+
+        /* Contenedor Principal */
+        main {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: var(--text-light);
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 3px solid var(--purple-glow);
+            padding-left: 10px;
+        }
+
+        /* Estado de Luna */
+        .luna-widget {
+            background: linear-gradient(135deg, #2b104a 0%, #150d22 100%);
+            border: 1px solid rgba(99, 32, 160, 0.4);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        .luna-icon {
+            font-size: 35px;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        /* Grid de Estadísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--purple-glow);
+        }
+
+        .stat-card.candles::before { background: var(--accent-red); }
+
+        .stat-num {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 5px 0;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Velas de fondo simuladas */
+        .decor-candles {
+            text-align: center;
+            margin: 30px 0;
+            opacity: 0.6;
+            font-size: 20px;
+            letter-spacing: 15px;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        /* Animaciones */
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.5; text-shadow: 0 0 5px var(--accent-red); }
+            100% { opacity: 0.8; text-shadow: 0 0 12px #f59e0b; }
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>🔮 CriptaApp</h1>
-        <p>¡Tu Web App/PWA ya está corriendo en internet!</p>
-        <p>Próximo paso: Conectarla a Vercel.</p>
-    </div>
+
+    <header>
+        <h1 class="gothic-title">🔮 Cripta de Lectura</h1>
+        <div class="nav-tabs">
+            <a href="#" class="tab active">🔮 Cripta</a>
+            <a href="#" class="tab">📚 Tomos</a>
+            <a href="#" class="tab">🕯️ Rituales</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="section-title">✦ Panel de la Eternidad</div>
+        
+        <div class="luna-widget">
+            <div class="luna-icon">🌕</div>
+            <div>
+                <div style="font-weight: bold; font-size: 15px;">Luna llena</div>
+                <div style="font-size: 11px; color: #f59e0b;">⚡ Poder máximo — noche de luna llena</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">📜 Tomos sellados</div>
+                <div class="stat-num">0</div>
+                <div class="stat-label">de 0 en la cripta</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">📖 Páginas devoradas</div>
+                <div class="stat-num">0</div>
+                <div class="stat-label">en 0 rituales</div>
+            </div>
+
+            <div class="stat-card candles">
+                <div class="stat-label">🕯️ Horas en las sombras</div>
+                <div class="stat-num">0h</div>
+                <div class="stat-label">0 minutos</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">🩸 Calificación media</div>
+                <div class="stat-num">—</div>
+                <div class="stat-label">sobre 0 tomos</div>
+            </div>
+        </div>
+
+        <div class="decor-candles">🕯️🕯️🕯️</div>
+
+        <div class="section-title">✦ La Biblioteca Oscura</div>
+        <div style="background: var(--bg-card); padding: 30px; border-radius: 15px; text-align: center; border: 1px dashed rgba(99, 32, 160, 0.3);">
+            <div style="font-size: 30px; margin-bottom: 10px;">🌹</div>
+            <p style="margin: 0; font-size: 14px; color: var(--text-muted);">La cripta está vacía...</p>
+            <p style="margin: 5px 0 0 0; font-size: 12px; color: var(--purple-glow);">Añade tu primer tomo oscuro</p>
+        </div>
+    </main>
+
 </body>
 </html>
