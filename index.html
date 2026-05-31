@@ -6,21 +6,33 @@
     <title>CriptaApp</title>
     <style>
         body {
-            background-color: #121212;
-            color: #ffffff;
-            font-family: sans-serif;
+            background-color: #0d0e15;
+            color: #e2e8f0;
+            font-family: system-ui, -apple-system, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             height: 100vh;
             margin: 0;
+            text-align: center;
         }
-        h1 { color: #bb86fc; }
+        .card {
+            background: #1e2230;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid #3b82f6;
+        }
+        h1 { color: #3b82f6; margin-top: 0; }
+        p { color: #94a3b8; }
     </style>
 </head>
 <body>
-    <h1>¡Bienvenidos a CriptaApp!</h1>
-    <p>Esta es la versión web/PWA corriendo desde el celular.</p>
+    <div class="card">
+        <h1>🔮 CriptaApp</h1>
+        <p>¡Tu Web App/PWA ya está corriendo en internet!</p>
+        <p>Próximo paso: Conectarla a Vercel.</p>
+    </div>
 </body>
 </html>
